@@ -67,25 +67,44 @@ h1{font-family:var(--serif);font-weight:700;color:var(--print);font-size:clamp(2
 .setup-note b{color:var(--ink);font-weight:600}
 .setup-note a{color:var(--print)}
 html.sao .setup{background:#e8f0ea;border-color:#cfe0d4}
-.scores.two .c-anh{display:none}
 .plan-note{font-size:12.5px;color:var(--ink);background:var(--mine-wash);padding:8px 10px;margin:10px 0 0;border:1px solid #efd3b3}
 
 /* Bảng điểm */
-.scores{width:100%;border-collapse:collapse;margin-top:12px;table-layout:fixed}
-.scores th,.scores td{border:1px solid var(--print);padding:0}
-.scores th{font-size:12px;font-weight:600;color:var(--print);padding:6px 4px;text-align:center;background:#f3f4ee}
-.scores input{display:block;width:100%;border:0;background:transparent;font-family:var(--serif);font-weight:700;color:var(--mine);
   font-size:30px;line-height:1;text-align:center;padding:12px 2px;font-variant-numeric:tabular-nums lining-nums;-moz-appearance:textfield;appearance:textfield;border-radius:0}
-.scores input::-webkit-inner-spin-button,.scores input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-.scores input:focus{outline:none;background:var(--mine-wash)}
-.scores input[aria-invalid="true"]{background:#f8e3e1;color:var(--hard)}
-.scores .prio th{text-align:left;padding-left:10px;font-weight:500;color:var(--ink)}
-.scores .prio th small{display:block;color:var(--muted);font-size:12px}
-.scores .prio input{font-size:22px;padding:8px 2px}
 
 .err{font-size:13px;color:var(--hard);margin:8px 0 0}
 .sample{font-size:12.5px;color:var(--muted);margin:8px 0 0}
 .sample b{color:var(--mine);font-weight:600}
+
+/* Điểm từng môn: số lớn gõ được + thanh trượt 0–10, bước 0,25 */
+.scores{margin-top:12px;border:1px solid var(--print);background:var(--paper)}
+.sc{display:grid;grid-template-columns:72px minmax(0,1fr) 70px;align-items:center;column-gap:10px;padding:6px 12px;border-top:1px solid var(--hair)}
+.sc-top{display:contents}
+.sc-top label{grid-column:1;grid-row:1}
+.sc-top input{grid-column:3;grid-row:1}
+.sc .rng{grid-column:2;grid-row:1}
+.sc-hint{grid-column:1 / -1;margin:0 0 4px;font-size:12px;color:var(--muted)}
+.sc:first-child{border-top:0}
+.scores.two .c-anh{display:none}
+.sc-top label{font-size:14px;font-weight:600;color:var(--print)}
+.sc-top label small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.sc-top input{width:100%;border:1px solid transparent;border-bottom:1.5px dotted var(--print);background:transparent;font-family:var(--serif);font-weight:700;color:var(--mine);
+  font-size:26px;line-height:1.1;text-align:right;padding:2px 4px;border-radius:0;font-variant-numeric:tabular-nums lining-nums;-webkit-appearance:none;appearance:none}
+.sc-top input:focus{outline:none;border-color:var(--mine);background:var(--mine-wash)}
+.sc-top input[aria-invalid="true"]{color:var(--hard);background:#f8e3e1}
+.sc.prio .sc-top input{font-size:22px}
+.rng{-webkit-appearance:none;appearance:none;display:block;width:100%;height:36px;margin:2px 0 0;background:transparent;cursor:pointer;--p:50%}
+.rng:focus{outline:none}
+.rng::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--mine) var(--p),#dfe4dc var(--p))}
+.rng::-moz-range-track{height:8px;border-radius:4px;background:#dfe4dc}
+.rng::-moz-range-progress{height:8px;border-radius:4px;background:var(--mine)}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:var(--paper);border:3px solid var(--mine);box-shadow:0 2px 6px rgba(20,41,31,.3)}
+.rng::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--paper);border:3px solid var(--mine);box-shadow:0 2px 6px rgba(20,41,31,.3)}
+.rng:focus-visible::-webkit-slider-thumb{outline:3px solid var(--print);outline-offset:2px}
+.rng:focus-visible::-moz-range-thumb{outline:3px solid var(--print);outline-offset:2px}
+.ticks{display:none;justify-content:space-between;font-size:11px;color:var(--muted);padding:0 4px;margin-top:-4px}
+html.sao .scores{border-color:#cfe0d4}
+html.sao .sc-top label{color:var(--print)}
 
 /* Tổng điểm và dấu */
 .sum{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:18px;padding-bottom:16px;border-bottom:1px dotted var(--print)}
@@ -189,8 +208,8 @@ h2{font-family:var(--serif);font-size:19px;color:var(--print);margin:0 0 10px}
 .best h2{text-wrap:balance;font-size:16px;margin:0;padding:10px 12px 8px;color:var(--ok)}
 .best ol{list-style:none;margin:0;padding:0}
 .best li{border-top:1px solid #d3e3d7}
-.best a{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;color:var(--ink);text-decoration:none;min-height:48px}
-.best a:hover{background:#e3efe6}
+.best ol a{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;color:var(--ink);text-decoration:none;min-height:48px}
+.best ol a:hover{background:#e3efe6}
 .best .rk{font-family:var(--serif);font-weight:700;color:var(--ok);font-size:18px}
 .best .nm{font-weight:600;line-height:1.3}
 .best .nm small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
@@ -296,8 +315,8 @@ html.sao .best h2::before{content:"";display:inline-block;width:18px;height:18px
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z'/%3E%3C/svg%3E") center/contain no-repeat;
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z'/%3E%3C/svg%3E") center/contain no-repeat}
 html.sao .best li{border-top-color:rgba(255,255,255,.16)}
-html.sao .best a{color:#fff}
-html.sao .best a:hover{background:rgba(255,255,255,.06)}
+html.sao .best ol a{color:#fff}
+html.sao .best ol a:hover{background:rgba(255,255,255,.06)}
 html.sao .best .rk{color:var(--gold);font-size:22px}
 html.sao .best .nm small{color:#c9dccf}
 html.sao .best .df{color:#0f3d2e;background:var(--gold);padding:3px 8px}
@@ -317,8 +336,6 @@ html.sao .grp.edge{background:#fbf0d9;border-color:var(--edge)}
 html.sao .grp.hard{background:#f6e4e2;border-color:var(--hard)}
 html.sao .entry.reach{background:#e8f3eb}
 /* điểm của con: ô nhập viền cam */
-html.sao .scores th{background:var(--print);color:#fff;border-color:var(--print)}
-html.sao .scores .prio th{background:#f3f4ee;color:var(--ink)}
 /* chân trang: khối xanh có sao, nút cam */
 html.sao .invite{background:var(--print);color:#fff;border-top:0;margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:22px max(16px,env(safe-area-inset-right,0px))}
 @media (min-width:700px){html.sao .invite{margin:30px -44px -40px;padding:28px 44px}}
@@ -344,13 +361,43 @@ html.sao .sheet>header,html.sao #form{background:#eef5f0;
 html.sao .sheet>header{padding-top:20px;padding-bottom:0;display:flow-root}
 html.sao #form{padding-bottom:22px;padding-top:14px;display:flow-root;border-bottom:1px solid #d3e3d7}
 html.sao .setup{margin-top:0;background:var(--paper);border-color:#cfe0d4}
-html.sao .scores thead th{background:var(--print);color:#fff;border-color:var(--print)}
-html.sao .scores td{background:var(--paper)}
 html.sao .plan-note{background:#fff4dc;border-color:#f0cf8a}
 html.sao .sum{border-bottom:0;padding-bottom:0}
 html.sao .seal{background:var(--gold);color:#0f3d2e;border-color:#fff}
 html.sao .seal::before{border-color:rgba(15,61,46,.55)}
 html.sao .seal b,html.sao .seal i{color:#0f3d2e}
+
+
+/* Nút Tra điểm chuẩn */
+.go{margin-top:16px;display:grid;gap:6px}
+.go-btn{width:100%;min-height:56px;font-size:17px;font-weight:700;cursor:pointer;font-family:var(--sans);gap:10px}
+.go-btn svg{width:20px;height:20px}
+.go-left{margin:0;text-align:center;font-size:13px;color:var(--muted)}
+.go-left b{color:var(--mine)}
+.sum{grid-template-columns:minmax(0,1fr)!important;border-bottom:0!important;padding-bottom:0!important}
+
+/* Bảng kết quả riêng: phủ kín màn hình điện thoại, khung lớn giữa màn hình máy tính */
+.resd{border:0;padding:0;margin:0;width:100%;max-width:100%;height:100%;max-height:100%;background:var(--paper);color:var(--ink);overflow:hidden}
+.resd[open]{display:flex;flex-direction:column}
+.resd::backdrop{background:rgba(15,32,24,.55)}
+@media (min-width:760px){.resd{margin:auto;width:min(880px,calc(100% - 40px));height:calc(100% - 40px);border:1px solid var(--print);box-shadow:0 24px 70px -20px rgba(0,0,0,.5)}}
+@media (prefers-reduced-motion:no-preference){.resd[open]{animation:sheet .38s cubic-bezier(.16,1,.3,1)}}
+.resd-bar{flex:none;display:flex;align-items:center;gap:8px;background:var(--print);color:#fff;border-bottom:3px solid #f2b233;
+  padding:calc(env(safe-area-inset-top,0px) + 6px) max(10px,env(safe-area-inset-right,0px)) 6px max(6px,env(safe-area-inset-left,0px))}
+.resd-bar h2{margin:0;font-family:var(--serif);font-size:17px;color:#fff;flex:1;text-align:right;padding-right:6px}
+.resd-back{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 12px 0 6px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.resd-back svg{width:20px;height:20px}
+.resd-body{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  padding:16px max(16px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+@media (min-width:760px){.resd-body{padding:22px 32px 32px}}
+.resd-sum{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding-bottom:4px}
+.resd-sum .k{font-size:12.5px;color:var(--muted)}
+.resd-sum .v{font-family:var(--serif);font-weight:700;color:var(--mine);font-size:clamp(40px,12vw,52px);line-height:1;margin:2px 0 4px;white-space:nowrap}
+.resd-sum .v small{font-size:15px;color:var(--muted);font-family:var(--sans);font-weight:500;margin-left:4px}
+.resd-sum .alt{font-size:12.5px}
+.best-cta{display:grid;gap:10px;padding:14px 12px;background:#fff4dc;color:var(--ink)}
+.best-cta p{margin:0;font-size:14px;line-height:1.5}
+.best-cta .btn{width:100%;cursor:pointer;font:inherit;font-weight:700;font-size:15px}
 
 /* Thanh điểm dính khi cuộn danh sách trên điện thoại */
 .pin{position:fixed;left:0;right:0;top:0;z-index:5;background:var(--print);color:var(--paper);display:flex;align-items:center;justify-content:space-between;gap:12px;
@@ -391,31 +438,39 @@ html.sao .seal b,html.sao .seal i{color:#0f3d2e}
     <fieldset class="region" id="plan">
       <legend>Bài thi</legend>
       <div class="opts">
-      <label><input type="radio" name="plan" value="3" checked><span>3 môn</span></label>
       <label><input type="radio" name="plan" value="2"><span>2 môn Toán, Văn</span></label>
+      <label><input type="radio" name="plan" value="3" checked><span>3 môn</span></label>
       </div>
     </fieldset>
     <p class="setup-note">Kỳ thi 2026 thi 3 môn. Với kỳ thi 2027, Bộ GD&amp;ĐT đang lấy ý kiến <a href="#nguon-2mon">dự thảo</a> chỉ thi Toán và Ngữ văn, chưa ban hành.</p>
     </div>
 
-    <table class="scores" id="scores">
-      <caption class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Điểm 3 bài thi, thang 10</caption>
-      <thead><tr><th scope="col"><label for="toan">Toán</label></th><th scope="col"><label for="van">Ngữ văn</label></th><th scope="col" class="c-anh"><label for="anh">Ngoại ngữ</label></th></tr></thead>
-      <tbody>
-        <tr>
-          <td><input id="toan" type="text" inputmode="decimal" enterkeyhint="next" value="7.5"></td>
-          <td><input id="van" type="text" inputmode="decimal" enterkeyhint="next" value="7"></td>
-          <td class="c-anh"><input id="anh" type="text" inputmode="decimal" enterkeyhint="next" value="7.5"></td>
-        </tr>
-        <tr class="prio">
-          <th scope="row" colspan="2" id="prio-h"><label for="ut">Điểm ưu tiên, khuyến khích</label><small>Để 0 nếu em không thuộc diện ưu tiên</small></th>
-          <td><input id="ut" type="text" inputmode="decimal" enterkeyhint="done" value="0"></td>
-        </tr>
-      </tbody>
-    </table>
+    <div class="scores" id="scores" role="group" aria-label="Điểm các bài thi, thang 10">
+      <div class="sc ">
+        <div class="sc-top"><label for="toan">Toán</label><input id="toan" type="text" inputmode="decimal" enterkeyhint="next" value="7.5" aria-describedby="r-toan"></div>
+        <input class="rng" id="r-toan" type="range" min="0" max="10" step="0.25" value="7.5" aria-label="Kéo để chọn điểm Toán">
+        <div class="ticks" aria-hidden="true"><span>0</span><span>5</span><span>10</span></div>
+      </div>
+      <div class="sc ">
+        <div class="sc-top"><label for="van">Ngữ văn</label><input id="van" type="text" inputmode="decimal" enterkeyhint="next" value="7" aria-describedby="r-van"></div>
+        <input class="rng" id="r-van" type="range" min="0" max="10" step="0.25" value="7" aria-label="Kéo để chọn điểm Ngữ văn">
+        <div class="ticks" aria-hidden="true"><span>0</span><span>5</span><span>10</span></div>
+      </div>
+      <div class="sc c-anh">
+        <div class="sc-top"><label for="anh">Ngoại ngữ</label><input id="anh" type="text" inputmode="decimal" enterkeyhint="next" value="7.5" aria-describedby="r-anh"></div>
+        <input class="rng" id="r-anh" type="range" min="0" max="10" step="0.25" value="7.5" aria-label="Kéo để chọn điểm Ngoại ngữ">
+        <div class="ticks" aria-hidden="true"><span>0</span><span>5</span><span>10</span></div>
+      </div>
+      <div class="sc prio">
+        <div class="sc-top"><label for="ut">Ưu tiên</label><input id="ut" type="text" inputmode="decimal" enterkeyhint="done" value="0" aria-describedby="r-ut"></div>
+        <input class="rng" id="r-ut" type="range" min="0" max="3" step="0.25" value="0" aria-label="Kéo để chọn điểm ưu tiên, khuyến khích">
+        <p class="sc-hint">Điểm ưu tiên, khuyến khích (0–3). Để 0 nếu em không thuộc diện ưu tiên.</p>
+        <div class="ticks" aria-hidden="true"><span>0</span><span>1,5</span><span>3</span></div>
+      </div>
+    </div>
     <p class="plan-note" id="plan-note" hidden>Dự kiến, chưa có điểm chuẩn thật. Để so với các năm trước, trang <b>tạm coi điểm Ngoại ngữ bằng trung bình Toán và Văn</b>.</p>
     <p class="err" id="err" role="alert" hidden></p>
-    <p class="sample" id="sample"><b>Điểm mẫu.</b> Chạm vào từng ô để sửa thành điểm của em, thang 10.</p>
+    <p class="sample" id="sample"><b>Điểm mẫu.</b> Kéo thanh trượt hoặc chạm vào con số để sửa thành điểm của em, thang 10.</p>
 
     <div class="sum">
       <div>
@@ -423,31 +478,15 @@ html.sao .seal b,html.sao .seal i{color:#0f3d2e}
         <div class="v" id="t30">22.00<small>/30</small></div>
         <div class="alt" id="t-alt">Quy theo cách tính 2024: <b id="t50">36.50</b>/50</div>
       </div>
-      <div class="seal" id="seal" aria-live="polite"><div><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg></i><b id="seal-n">0</b><span id="seal-t">trường đủ điểm đỗ 2026</span></div></div>
+    </div>
+    <div class="go">
+      <button type="submit" class="btn primary go-btn" id="go">Tra điểm chuẩn
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <p class="go-left" id="go-left" hidden></p>
     </div>
   </form>
 
-  <section class="best" id="best" aria-labelledby="best-h">
-    <h2 id="best-h">Điểm chuẩn cao nhất em có thể đỗ</h2>
-    <div id="best-body"></div>
-  </section>
 
-  <section class="results" aria-labelledby="res-h">
-    <h2 id="res-h">Kết quả theo từng trường</h2>
-    <div class="tally" id="tally" role="group" aria-label="Lọc theo mức đánh giá"></div>
-    <p class="tally-note">Chạm một ô để chỉ xem trường ở mức đó.</p>
-    <div class="find" id="find">
-      <label for="q">Tìm trường: gõ tên hoặc chọn trong danh sách</label>
-      <div class="combo" id="combo" data-open="false">
-        <input id="q" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="q-list" placeholder="ví dụ: Ngô Quyền" enterkeyhint="search" autocomplete="off" spellcheck="false">
-        <button type="button" id="q-x" aria-label="Xoá tên trường" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-        <button type="button" id="q-toggle" aria-label="Mở danh sách trường" aria-controls="q-list" aria-expanded="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-        <ul class="lb" id="q-list" role="listbox" aria-label="Danh sách trường" hidden></ul>
-      </div>
-    </div>
-    <div class="meta"><span id="count" aria-live="polite"></span><button type="button" class="link-btn" id="clear" hidden>Bỏ lọc</button></div>
-    <div class="list" id="list"></div>
-  </section>
 
   <section class="notes">
     <div>
@@ -493,6 +532,48 @@ html.sao .seal b,html.sao .seal i{color:#0f3d2e}
   </footer>
 </main>
 
+<dialog class="resd" id="resd" aria-labelledby="resd-h">
+  <div class="resd-bar">
+    <button type="button" class="resd-back" id="resd-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Sửa điểm</button>
+    <h2 id="resd-h">Kết quả tra điểm chuẩn</h2>
+  </div>
+  <div class="resd-body" id="resd-body">
+    <div class="resd-sum">
+      <div>
+        <div class="k" id="rs-k"></div>
+        <div class="v" id="rs-v"></div>
+        <div class="alt" id="rs-alt"></div>
+      </div>
+      <div class="seal" id="seal" aria-live="polite"><div><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg></i><b id="seal-n">0</b><span id="seal-t">trường đủ điểm đỗ 2026</span></div></div>
+    </div>
+  <section class="best" id="best" aria-labelledby="best-h">
+    <h2 id="best-h">Điểm chuẩn cao nhất em có thể đỗ</h2>
+    <div id="best-body"></div>
+    <div class="best-cta" id="best-cta">
+      <p><b>Điểm chuẩn là con số của các năm trước.</b> Muốn biết sức mình lúc này, em làm bài thi thử vào 10 tại Ngôi Sao Hà Nội – Hải Phòng để đánh giá năng lực.</p>
+      <button type="button" class="btn primary" id="cta-reg">Đăng ký thi thử</button>
+      <a class="btn primary" id="cta-call" href="tel:0971021515" hidden>Gọi 0971.021.515 để đăng ký thi thử</a>
+    </div>
+  </section>
+  <section class="results" aria-labelledby="res-h">
+    <h2 id="res-h">Kết quả theo từng trường</h2>
+    <div class="tally" id="tally" role="group" aria-label="Lọc theo mức đánh giá"></div>
+    <p class="tally-note">Chạm một ô để chỉ xem trường ở mức đó.</p>
+    <div class="find" id="find">
+      <label for="q">Tìm trường: gõ tên hoặc chọn trong danh sách</label>
+      <div class="combo" id="combo" data-open="false">
+        <input id="q" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="q-list" placeholder="ví dụ: Ngô Quyền" enterkeyhint="search" autocomplete="off" spellcheck="false">
+        <button type="button" id="q-x" aria-label="Xoá tên trường" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        <button type="button" id="q-toggle" aria-label="Mở danh sách trường" aria-controls="q-list" aria-expanded="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <ul class="lb" id="q-list" role="listbox" aria-label="Danh sách trường" hidden></ul>
+      </div>
+    </div>
+    <div class="meta"><span id="count" aria-live="polite"></span><button type="button" class="link-btn" id="clear" hidden>Bỏ lọc</button></div>
+    <div class="list" id="list"></div>
+  </section>
+  </div>
+</dialog>
+
 <dialog class="reg" id="reg" aria-labelledby="reg-h">
   <form id="reg-form" novalidate>
     <div class="reg-top">
@@ -500,7 +581,7 @@ html.sao .seal b,html.sao .seal i{color:#0f3d2e}
       <button type="button" class="x" id="reg-x" aria-label="Đóng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     </div>
     <div id="reg-body" class="reg-body">
-      <p class="lead"><span id="reg-count">Em đã tra <b id="reg-n">3</b> bộ điểm. </span>Muốn biết sức mình trước kỳ thi thật, em đăng ký thi thử tại Ngôi Sao Hà Nội – Hải Phòng. Nhà trường sẽ nhắn Zalo báo lịch thi và hướng dẫn.</p>
+      <p class="lead" id="reg-lead"></p>
       <div class="fld">
         <label for="r-name">Họ và tên học sinh</label>
         <input id="r-name" name="name" autocomplete="name" autocapitalize="words" enterkeyhint="next" maxlength="60" required>
@@ -608,7 +689,6 @@ function render(){
 
   const two = state.plan === '2';
   $('scores').classList.toggle('two', two);
-  $('prio-h').colSpan = two ? 1 : 2;
   $('plan-note').hidden = !two;
   const t30 = fmt(scoreFor(2026, v));
   if (two){
@@ -675,6 +755,9 @@ function render(){
   }).join('');
 
   // Ô nổi bật: 3 trường điểm chuẩn 2026 cao nhất mà em vẫn đủ điểm
+  $('rs-k').textContent = $('t-k').textContent + ' · ' + ({HP:'Hải Phòng cũ', HD:'Hải Dương cũ', ALL:'Cả thành phố'})[state.region];
+  $('rs-v').innerHTML = $('t30').innerHTML;
+  $('rs-alt').innerHTML = $('t-alt').innerHTML;
   const reach = pool.filter(s => s.st === 'ok' || s.st === 'maybe');
   state.best = reach.slice(0,3).map(s => fullName(s) + ' (' + fmt(s.res[2026].cut) + ')').join(', ');
   state.total = $('t30').textContent + ($('t-alt').textContent ? ' · ' + $('t-alt').textContent : '');
@@ -697,6 +780,21 @@ function render(){
   });
 });
 $('plan').addEventListener('change', e => { state.plan = e.target.value; try{localStorage.setItem('td10-plan', state.plan)}catch(_){} render(); });
+// Thanh trượt và ô số đi cùng nhau: kéo thì số đổi, gõ số thì thanh trượt theo
+function paintRange(r){ r.style.setProperty('--p', (r.value / r.max * 100) + '%'); }
+['toan','van','anh','ut'].forEach(id => {
+  const t = $(id), r = $('r-' + id);
+  paintRange(r);
+  r.addEventListener('input', () => {
+    t.value = String(Number(r.value));
+    paintRange(r);
+    t.dispatchEvent(new Event('input'));
+  });
+  t.addEventListener('input', () => {
+    const n = Number(t.value.trim().replace(',', '.'));
+    if (t.value.trim() !== '' && Number.isFinite(n) && n >= 0 && n <= Number(r.max)) { r.value = n; paintRange(r); }
+  });
+});
 $('region').addEventListener('change', e => { state.region = e.target.value; try{localStorage.setItem('td10-region', state.region)}catch(_){} render(); });
 $('tally').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; state.filter = state.filter === b.dataset.s ? null : b.dataset.s; render(); });
 // Ô tìm trường: vừa gõ để lọc, vừa mở danh sách để chọn
@@ -757,7 +855,6 @@ document.addEventListener('pointerdown', e => { if (!$('combo').contains(e.targe
 $('q').addEventListener('blur', () => setTimeout(() => { if (!$('combo').contains(document.activeElement)) openList(false); }, 120));
 $('list').addEventListener('click', e => { if (e.target.closest('#show-hard')){ state.showHard = true; render(); } });
 $('clear').onclick = () => { state.filter = null; resetQ(); render(); };
-$('form').addEventListener('submit', e => e.preventDefault());
 $('pin-edit').onclick = () => { $('form').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'}); setTimeout(() => $('toan').focus({preventScroll:true}), 350); };
 
 if ('IntersectionObserver' in window){
@@ -775,44 +872,83 @@ const THCS = [["THCS An Đồng", "An Dương"], ["THCS An Dương", "An Dương
 // Chưa nối Apps Script thì ẩn hẳn phần đăng ký, tránh để người xem điền rồi gửi không được
 const REG_ON = /^https:\/\//.test(ENDPOINT);
 if (!REG_ON) $('open-reg').hidden = true;
+// Lưu trên máy; trình duyệt chặn lưu (chế độ riêng tư, trang nhúng) thì nhớ tạm trong phiên mở trang
+const mem = {};
 const store = {
-  get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
-  set(k,v){ try { localStorage.setItem(k,v); } catch(e){} },
+  get(k){ try { const v = localStorage.getItem(k); return v === null && k in mem ? mem[k] : v; } catch(e){ return k in mem ? mem[k] : null; } },
+  set(k,v){ mem[k] = v; try { localStorage.setItem(k,v); } catch(e){} },
   sget(k){ try { return sessionStorage.getItem(k); } catch(e){ return null; } },
   sset(k,v){ try { sessionStorage.setItem(k,v); } catch(e){} }
 };
-// Đếm "lần tra điểm": mỗi bộ điểm hợp lệ, khác bộ trước, giữ yên 1,5 giây thì tính một lần (điểm mẫu không tính)
-let lookups = 0, lastKey = null, lookupTimer = null, touched = false;
-function countLookup(){
-  clearTimeout(lookupTimer);
-  lookupTimer = setTimeout(() => {
-    const {v, bad} = readScores();
-    if (bad || !touched) return;
-    const key = [state.plan, v.toan, v.van, state.plan === '2' ? '' : v.anh, v.ut].join('|');
-    if (key === lastKey) return;
-    lastKey = key; lookups++;
-    if (REG_ON && lookups >= 3 && !store.get('td10-registered') && !store.sget('td10-reg-later') && !$('reg').open) openReg();
-  }, 1500);
+// Tra điểm chuẩn: mỗi bộ điểm mới là một lượt. Khi đã nối Zalo, tối đa 3 lượt; lượt thứ 4 phải đăng ký thi thử.
+const FREE = 3;
+let lookups = Number(store.get('td10-lookups') || 0), lastKey = store.get('td10-lastkey'), pendingResults = false;
+const registered = () => store.get('td10-registered') === '1';
+function updateLeft(){
+  const el = $('go-left');
+  if (!REG_ON || registered()) { el.hidden = true; return; }
+  const left = Math.max(FREE - lookups, 0);
+  el.innerHTML = left > 0 ? `Em còn <b>${left}</b> lượt tra.` : 'Em đã dùng hết 3 lượt tra. Đăng ký thi thử để tra tiếp.';
+  el.hidden = false;
 }
-['toan','van','anh','ut'].forEach(id => $(id).addEventListener('input', () => { touched = true; countLookup(); }));
-$('plan').addEventListener('change', () => { if (touched) countLookup(); });
+function scoreKey(){
+  const {v} = readScores();
+  return [state.region, state.plan, v.toan, v.van, state.plan === '2' ? '' : v.anh, v.ut].join('|');
+}
+function doLookup(){
+  const {bad} = readScores();
+  if (bad) { $(bad).focus(); return; }
+  const key = scoreKey();
+  if (key !== lastKey) {
+    if (REG_ON && !registered() && lookups >= FREE) { pendingResults = true; openReg('gate'); return; }
+    lookups++; lastKey = key;
+    store.set('td10-lookups', String(lookups)); store.set('td10-lastkey', key);
+  }
+  updateLeft();
+  openResults();
+}
+function openResults(){
+  render();
+  const d = $('resd');
+  if (!d.open) {
+    if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open','');
+    try { history.pushState({td10res: 1}, ''); } catch(e) {}
+  }
+  $('resd-body').scrollTop = 0;
+  $('resd-back').focus();
+}
+function closeResults(){
+  // nút Quay lại của điện thoại cũng đóng bảng kết quả
+  if (history.state && history.state.td10res) history.back();
+  else if ($('resd').open) $('resd').close();
+}
+window.addEventListener('popstate', () => { if ($('resd').open) $('resd').close(); });
+$('resd').addEventListener('cancel', e => { e.preventDefault(); closeResults(); });
+$('resd-back').onclick = closeResults;
+$('form').addEventListener('submit', e => { e.preventDefault(); doLookup(); });
 
-function openReg(){
-  $('reg-count').hidden = lookups < 3;
-  $('reg-n').textContent = lookups;
+function openReg(mode){
+  $('reg-lead').innerHTML = mode === 'gate'
+    ? 'Em đã dùng hết <b>3 lượt tra</b>. Đăng ký thi thử vào 10 để tra tiếp và đánh giá năng lực thật của mình. Nhà trường sẽ nhắn Zalo báo lịch thi và hướng dẫn.'
+    : 'Muốn biết sức mình trước kỳ thi thật, em đăng ký thi thử vào 10 tại Ngôi Sao Hà Nội – Hải Phòng. Nhà trường sẽ nhắn Zalo báo lịch thi và hướng dẫn.';
+  $('reg-close').textContent = pendingResults ? 'Xem kết quả' : 'Tiếp tục';
   if (typeof $('reg').showModal === 'function') $('reg').showModal(); else $('reg').setAttribute('open','');
   setTimeout(() => $('r-name').focus(), 60);
 }
-function closeReg(later){
-  if (later) store.sset('td10-reg-later','1');
+function closeReg(){
   if ($('reg').open) { $('reg').close ? $('reg').close() : $('reg').removeAttribute('open'); }
 }
-$('open-reg').onclick = openReg;
-$('reg-x').onclick = () => closeReg(true);
-$('reg-later').onclick = () => closeReg(true);
-$('reg-close').onclick = () => closeReg(false);
-$('reg').addEventListener('cancel', () => store.sset('td10-reg-later','1'));
-$('reg').addEventListener('click', e => { if (e.target === $('reg')) closeReg(true); });
+$('open-reg').onclick = () => { pendingResults = false; openReg(); };
+$('cta-reg').onclick = () => { pendingResults = false; openReg(); };
+$('reg-x').onclick = () => { pendingResults = false; closeReg(); };
+$('reg-later').onclick = () => { pendingResults = false; closeReg(); };
+$('reg-close').onclick = () => { closeReg(); if (pendingResults) { pendingResults = false; doLookup(); } };
+$('reg').addEventListener('close', () => updateLeft());
+$('reg').addEventListener('click', e => { if (e.target === $('reg')) { pendingResults = false; closeReg(); } });
+if (!REG_ON) { $('cta-reg').hidden = true; $('cta-call').hidden = false; }
+updateLeft();
+// Chạm tên trường trong ô 3 trường cao nhất: cuộn tới dòng đó trong bảng, không đổi địa chỉ trang
+$('best-body').addEventListener('click', e => { const a = e.target.closest('a[href^="#sc-"]'); if (!a) return; e.preventDefault(); const el = document.getElementById(a.getAttribute('href').slice(1)); if (el) el.scrollIntoView({behavior:'smooth', block:'start'}); });
 
 // Ô trường THCS: vừa gõ vừa chọn
 let rOpts = [], rActive = -1;
