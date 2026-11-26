@@ -399,6 +399,68 @@ html.sao .seal b,html.sao .seal i{color:#0f3d2e}
 .best-cta p{margin:0;font-size:14px;line-height:1.5}
 .best-cta .btn{width:100%;cursor:pointer;font:inherit;font-weight:700;font-size:15px}
 
+
+/* Chạm một trường để xem chi tiết 3 năm */
+.entry[role="button"]{cursor:pointer;position:relative;padding-right:22px}
+.entry[role="button"]::after{content:"";position:absolute;right:4px;top:50%;width:8px;height:8px;border:solid var(--print);border-width:2px 2px 0 0;transform:translateY(-50%) rotate(45deg);opacity:.55}
+.entry[role="button"]:hover{background:#f1f3ec}
+.entry.reach[role="button"]:hover{background:#dcece0}
+.entry[role="button"]:focus-visible{outline:2px solid var(--mine);outline-offset:-2px}
+@media (min-width:700px){.entry[role="button"]{padding-right:26px}}
+.e-more{display:block;margin-top:6px;font-size:12px;color:var(--print);text-decoration:underline;text-underline-offset:3px}
+@media (min-width:700px){.e-more{display:none}}
+
+.sd{border:0;padding:0;margin:auto auto 0;width:100%;max-width:600px;max-height:min(90vh,90dvh);background:var(--paper);color:var(--ink);
+  border-top:3px solid #f2b233;box-shadow:0 -10px 40px -12px rgba(20,41,31,.45);overflow:auto;overscroll-behavior:contain}
+.sd::backdrop{background:rgba(15,32,24,.5)}
+@media (min-width:700px){.sd{margin:auto;border:1px solid var(--print);border-top:3px solid #f2b233}}
+@media (prefers-reduced-motion:no-preference){.sd[open]{animation:sheet .34s cubic-bezier(.16,1,.3,1)}}
+.sd-in{padding:16px max(16px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:grid;gap:12px}
+.sd-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.sd-head h2{margin:0;font-family:var(--serif);font-size:21px;line-height:1.25;color:var(--print)}
+.sd-head p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.sd .x{flex:none;width:40px;height:40px;margin:-6px -8px 0 0;border:0;background:none;color:var(--print);display:grid;place-items:center;cursor:pointer}
+.sd .x svg{width:20px;height:20px}
+.sd-verdict{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--hair);background:#f5f7f2;font-size:14px}
+.sd-verdict .verdict{font-size:14px}
+.sd-years{display:grid;gap:10px}
+.yc{border:1px solid var(--hair);padding:10px 12px 12px}
+.yc-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.yc-top b{font-family:var(--serif);font-size:17px;color:var(--print)}
+.yc-top span{font-size:12px;color:var(--muted)}
+.yc-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.yc-nums div{min-width:0}
+.yc-nums small{display:block;font-size:11.5px;color:var(--muted)}
+.yc-nums strong{display:block;font-size:19px;font-weight:700;line-height:1.25}
+.yc-nums .mine strong{color:var(--mine)}
+.yc-nums .pass{color:var(--ok)} .yc-nums .fail{color:var(--hard)}
+.yc-bar{position:relative;height:10px;margin:14px 0 4px;background:#e4e9e1;border-radius:5px}
+.yc-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--mine)}
+.yc-bar em{position:absolute;top:-6px;bottom:-6px;width:3px;margin-left:-1.5px;background:var(--print);border-radius:2px}
+.yc-legend{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted)}
+.yc.na{color:var(--muted);font-size:14px}
+.sd-note{margin:0;font-size:12.5px;color:var(--muted)}
+.sd-cta{display:grid;gap:8px;padding:12px;background:#fff4dc}
+.sd-cta p{margin:0;font-size:13.5px}
+.sd-cta .btn{width:100%;cursor:pointer;font:inherit;font-weight:700}
+
+
+/* Biểu đồ trong bảng chi tiết */
+.ch{display:block;width:100%;height:auto;overflow:visible;font-family:var(--sans)}
+.ch-grid{stroke:#e4e9e1;stroke-width:1}
+.ch-base{stroke:var(--print);stroke-width:1.5}
+.ch-ax{font-size:10px;fill:var(--muted)}
+.ch-yr{font-size:12.5px;font-weight:700;fill:var(--ink)}
+.ch-val{font-size:11.5px;font-weight:700}
+.ch-na{font-size:12px;fill:var(--muted)}
+.ch-diff{font-size:12px;font-weight:700}
+.ch-diff.pass{fill:var(--ok)} .ch-diff.fail{fill:var(--hard)}
+.ch-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--ink)}
+.ch-legend span{display:inline-flex;align-items:center;gap:6px}
+.ch-legend i{width:12px;height:12px;border-radius:2px;display:inline-block}
+.ch-foot{margin:0;font-size:11.5px;color:var(--muted)}
+.sr-table{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
 /* Thanh điểm dính khi cuộn danh sách trên điện thoại */
 .pin{position:fixed;left:0;right:0;top:0;z-index:5;background:var(--print);color:var(--paper);display:flex;align-items:center;justify-content:space-between;gap:12px;
   padding:calc(env(safe-area-inset-top,0px) + 8px) max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));
@@ -574,6 +636,23 @@ html.sao .seal b,html.sao .seal i{color:#0f3d2e}
   </div>
 </dialog>
 
+<dialog class="sd" id="sd" aria-labelledby="sd-h">
+  <div class="sd-in">
+    <div class="sd-head">
+      <div><h2 id="sd-h"></h2><p id="sd-sub"></p></div>
+      <button type="button" class="x" id="sd-x" aria-label="Đóng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="sd-verdict" id="sd-verdict"></div>
+    <div class="sd-years" id="sd-years"></div>
+    <p class="sd-note" id="sd-note"></p>
+    <div class="sd-cta">
+      <p>Điểm chuẩn mỗi năm một khác. Thi thử vào 10 giúp em biết mình đang ở đâu so với trường này.</p>
+      <button type="button" class="btn primary" id="sd-reg">Đăng ký thi thử</button>
+      <a class="btn primary" id="sd-call" href="tel:0971021515" hidden>Gọi 0971.021.515 để đăng ký thi thử</a>
+    </div>
+  </div>
+</dialog>
+
 <dialog class="reg" id="reg" aria-labelledby="reg-h">
   <form id="reg-form" novalidate>
     <div class="reg-top">
@@ -737,7 +816,7 @@ function render(){
     const nv2 = s.res[2026]?.nv2;
     const meta = REGION_NAME[s.region] + (nv2 ? ` · chuẩn NV2 2026: ${fmt(nv2)}` : '');
     const cls = (s.st==='ok'||s.st==='maybe') ? ' reach' : s.st==='hard' ? ' dim' : '';
-    return `<article class="entry${cls}" id="sc-${slug(s.name)}"><div class="e-top"><div class="e-name"><h3>${s.name==='Lý Thánh Tông'?'THCS–THPT':'THPT'} ${s.name}</h3><p>${meta}</p></div><span class="verdict ${s.st}"><i aria-hidden="true"></i>${STATUS[s.st].t}</span></div><div class="years">${cells}</div></article>`;
+    return `<article class="entry${cls}" id="sc-${slug(s.name)}" data-name="${esc(s.name)}" role="button" tabindex="0" aria-label="${esc(fullName(s))}: xem chi tiết điểm chuẩn 3 năm"><div class="e-top"><div class="e-name"><h3>${s.name==='Lý Thánh Tông'?'THCS–THPT':'THPT'} ${s.name}</h3><p>${meta}</p></div><span class="verdict ${s.st}"><i aria-hidden="true"></i>${STATUS[s.st].t}</span></div><div class="years">${cells}</div><span class="e-more">Xem chi tiết 3 năm</span></article>`;
   };
   const GROUPS = [
     {k:'reach', t:'Có thể đỗ', d:'Đủ điểm đỗ năm 2026', sts:['ok','maybe']},
@@ -763,7 +842,7 @@ function render(){
   state.total = $('t30').textContent + ($('t-alt').textContent ? ' · ' + $('t-alt').textContent : '');
   const near = pool.filter(s => s.st === 'edge').slice(-1)[0];
   $('best-body').innerHTML = reach.length
-    ? `<ol>${reach.slice(0,3).map((s,i) => `<li><a href="#sc-${slug(s.name)}"><span class="rk">${i+1}</span><span class="nm">${fullName(s)}<small>Chuẩn 2026: ${fmt(s.res[2026].cut)} · ${STATUS[s.st].t}</small></span><span class="df">dư ${fmt(s.m26)}</span></a></li>`).join('')}</ol>`
+    ? `<ol>${reach.slice(0,3).map((s,i) => `<li><a href="#sc-${slug(s.name)}" data-name="${esc(s.name)}"><span class="rk">${i+1}</span><span class="nm">${fullName(s)}<small>Chuẩn 2026: ${fmt(s.res[2026].cut)} · ${STATUS[s.st].t}</small></span><span class="df">dư ${fmt(s.m26)}</span></a></li>`).join('')}</ol>`
     : `<p class="none">Với số điểm này, em chưa đủ điểm đỗ trường nào theo điểm chuẩn 2026${near ? `. Gần nhất là ${fullName(near)}, còn thiếu ${fmt(-near.m26)} điểm` : ''}.</p>`;
   $('list').innerHTML = (rows || `<p class="empty">Không có trường nào khớp. Thử bỏ lọc hoặc đổi từ khoá.</p>`);
 }
@@ -869,9 +948,9 @@ if ('IntersectionObserver' in window){
 // ---------- Đăng ký thi thử ----------
 const ENDPOINT = '';
 const THCS = [["THCS An Đồng", "An Dương"], ["THCS An Dương", "An Dương"], ["THCS An Hòa", "An Dương"], ["THCS An Hồng", "An Dương"], ["THCS An Hưng", "An Dương"], ["THCS Bắc Sơn", "An Dương"], ["THCS Đại Bản", "An Dương"], ["THCS Đặng Cương", "An Dương"], ["THCS Đồng Thái", "An Dương"], ["THCS Hồng Phong", "An Dương"], ["THCS Hồng Thái", "An Dương"], ["THCS Lê Lợi", "An Dương"], ["THCS Lê Thiện", "An Dương"], ["THCS Nam Sơn", "An Dương"], ["THCS Quốc Tuấn", "An Dương"], ["THCS Tân Tiến", "An Dương"], ["TH-THCS Chiến Thắng", "An Lão"], ["TH-THCS Lê Khắc Cẩn", "An Lão"], ["TH-THCS Quang Hưng", "An Lão"], ["TH-THCS Trường Thành", "An Lão"], ["THCS An Tiến", "An Lão"], ["THCS Bát Trang", "An Lão"], ["THCS Lương Khánh Thiện", "An Lão"], ["THCS Mỹ Đức", "An Lão"], ["THCS Nguyễn Chuyên Mỹ", "An Lão"], ["THCS Quang Hưng", "An Lão"], ["THCS Quang Trung", "An Lão"], ["THCS Quốc Tuấn", "An Lão"], ["THCS Tân Thắng", "An Lão"], ["THCS Tân Viên", "An Lão"], ["THCS Thái Sơn", "An Lão"], ["THCS Trường Sơn", "An Lão"], ["THCS Trường Thọ", "An Lão"], ["TH-THCS Đoàn Đức Thái", "Cát Hải"], ["TH-THCS Gia Luận", "Cát Hải"], ["TH-THCS Hà Sen", "Cát Hải"], ["TH-THCS Hiền Hào", "Cát Hải"], ["TH-THCS Hoàng Châu", "Cát Hải"], ["TH-THCS Nghĩa Lộ", "Cát Hải"], ["TH-THCS Phù Long", "Cát Hải"], ["TH-THCS Văn Phong", "Cát Hải"], ["TH-THCS Xuân Đám", "Cát Hải"], ["THCS Thị trấn Cát Bà", "Cát Hải"], ["THCS Thị trấn Cát Hải", "Cát Hải"], ["TH-THCS Vạn Hương", "Đồ Sơn"], ["THCS Bàng La", "Đồ Sơn"], ["THCS Hợp Đức", "Đồ Sơn"], ["THCS Ngọc Hải", "Đồ Sơn"], ["THCS Vạn Sơn", "Đồ Sơn"], ["THCS-THPT Lý Thánh Tông", "Đồ Sơn"], ["TH-THCS Tân Thành", "Dương Kinh"], ["TH-THCS-THPT Alpha Hải Phòng", "Dương Kinh"], ["TH-THCS-THPT Dewey", "Dương Kinh"], ["THCS Anh Dũng", "Dương Kinh"], ["THCS Đa Phúc", "Dương Kinh"], ["THCS Hải Thành", "Dương Kinh"], ["THCS Hòa Nghĩa", "Dương Kinh"], ["THCS Hưng Đạo", "Dương Kinh"], ["PT Hermann Gmeiner Hải Phòng", "Hải An"], ["TH-THCS Đông Hải 2", "Hải An"], ["TH-THCS-THPT Hai Bà Trưng", "Hải An"], ["THCS Đằng Hải", "Hải An"], ["THCS Đằng Lâm", "Hải An"], ["THCS Đông Hải", "Hải An"], ["THCS Lê Lợi", "Hải An"], ["THCS Nam Hải", "Hải An"], ["THCS Tràng Cát", "Hải An"], ["THCS-THPT FPT", "Hải An"], ["TH-THCS-THPT Nguyễn Tất Thành", "Hồng Bàng"], ["TH-THCS-THPT Vinschool Imperia", "Hồng Bàng"], ["THCS Bạch Đằng", "Hồng Bàng"], ["THCS Hồng Bàng", "Hồng Bàng"], ["THCS Hùng Vương", "Hồng Bàng"], ["THCS Ngô Gia Tự", "Hồng Bàng"], ["THCS Nguyễn Trãi", "Hồng Bàng"], ["THCS Quán Toan", "Hồng Bàng"], ["THCS Trần Văn Ơn", "Hồng Bàng"], ["TH-THCS-THPT Edison", "Kiến An"], ["TH-THCS-THPT Hàng Hải 1", "Kiến An"], ["THCS Bắc Hà", "Kiến An"], ["THCS Bắc Sơn", "Kiến An"], ["THCS Đồng Hoà", "Kiến An"], ["THCS Lương Khánh Thiện", "Kiến An"], ["THCS Nam Hà", "Kiến An"], ["THCS Trần Hưng Đạo", "Kiến An"], ["THCS Trần Phú", "Kiến An"], ["TH-THCS Du Lễ", "Kiến Thụy"], ["TH-THCS Tân Phong", "Kiến Thụy"], ["TH-THCS Thanh Sơn", "Kiến Thụy"], ["TH-THCS Thụy Hương", "Kiến Thụy"], ["THCS Đại Đồng - Đông Phương", "Kiến Thụy"], ["THCS Đại Hà", "Kiến Thụy"], ["THCS Đại Hợp", "Kiến Thụy"], ["THCS Đoàn Xá", "Kiến Thụy"], ["THCS Hữu Bằng", "Kiến Thụy"], ["THCS Kiến Phúc", "Kiến Thụy"], ["THCS Kiến Quốc", "Kiến Thụy"], ["THCS Minh Tân", "Kiến Thụy"], ["THCS Ngũ Đoan", "Kiến Thụy"], ["THCS Ngũ Phúc", "Kiến Thụy"], ["THCS Tân Trào", "Kiến Thụy"], ["THCS Thị trấn Núi Đối", "Kiến Thụy"], ["THCS Thuận Thiên", "Kiến Thụy"], ["THCS Tú Sơn", "Kiến Thụy"], ["TH-THCS Hữu Nghị Quốc tế", "Lê Chân"], ["TH-THCS Việt Anh", "Lê Chân"], ["TH-THCS-THPT Lý Thái Tổ", "Lê Chân"], ["TH-THCS-THPT Ngôi Sao Hải Phòng", "Lê Chân"], ["TH-THCS-THPT Quốc tế Singapore", "Lê Chân"], ["THCS Dư Hàng Kênh", "Lê Chân"], ["THCS Hoàng Diệu", "Lê Chân"], ["THCS Lê Chân", "Lê Chân"], ["THCS Ngô Quyền", "Lê Chân"], ["THCS Nguyễn Bá Ngọc", "Lê Chân"], ["THCS Tô Hiệu", "Lê Chân"], ["THCS Trần Phú", "Lê Chân"], ["THCS Trương Công Định", "Lê Chân"], ["THCS Vĩnh Niệm", "Lê Chân"], ["THCS Võ Thị Sáu", "Lê Chân"], ["THCS An Đà", "Ngô Quyền"], ["THCS Chu Văn An", "Ngô Quyền"], ["THCS Đà Nẵng", "Ngô Quyền"], ["THCS Lạc Viên", "Ngô Quyền"], ["THCS Lê Hồng Phong", "Ngô Quyền"], ["THCS Lý Tự Trọng", "Ngô Quyền"], ["THCS Nguyễn Đình Chiểu", "Ngô Quyền"], ["THCS Quang Trung", "Ngô Quyền"], ["THCS An Lư", "Thủy Nguyên"], ["THCS Cao Nhân", "Thủy Nguyên"], ["THCS Chính Mỹ", "Thủy Nguyên"], ["THCS Dương Quan", "Thủy Nguyên"], ["THCS Hòa Bình", "Thủy Nguyên"], ["THCS Hoa Động", "Thủy Nguyên"], ["THCS Hoàng Động", "Thủy Nguyên"], ["THCS Hợp Thành", "Thủy Nguyên"], ["THCS Kiền Bái", "Thủy Nguyên"], ["THCS Kỳ Sơn", "Thủy Nguyên"], ["THCS Lại Xuân", "Thủy Nguyên"], ["THCS Lâm Động", "Thủy Nguyên"], ["THCS Lập Lễ", "Thủy Nguyên"], ["THCS Lê Ích Mộc", "Thủy Nguyên"], ["THCS Liên Khê", "Thủy Nguyên"], ["THCS Lưu Kiếm", "Thủy Nguyên"], ["THCS Minh Đức", "Thủy Nguyên"], ["THCS Minh Tân", "Thủy Nguyên"], ["THCS Mỹ Đồng", "Thủy Nguyên"], ["THCS Ngũ Lão", "Thủy Nguyên"], ["THCS Nguyễn Văn Cừ", "Thủy Nguyên"], ["THCS Phả Lễ", "Thủy Nguyên"], ["THCS Phan Chu Trinh", "Thủy Nguyên"], ["THCS Phục Lễ", "Thủy Nguyên"], ["THCS Quảng Thanh", "Thủy Nguyên"], ["THCS Tam Hưng", "Thủy Nguyên"], ["THCS Tân Dương", "Thủy Nguyên"], ["THCS Thiên Hương", "Thủy Nguyên"], ["THCS Thủy Đường", "Thủy Nguyên"], ["THCS Trần Hưng Đạo", "Thủy Nguyên"], ["THCS Trần Nhật Duật", "Thủy Nguyên"], ["THCS Cấp Tiến - Bạch Đằng", "Tiên Lãng"], ["THCS Chấn Hưng", "Tiên Lãng"], ["THCS Đại Thắng", "Tiên Lãng"], ["THCS Đoàn Lập", "Tiên Lãng"], ["THCS Đông Tây Hưng", "Tiên Lãng"], ["THCS Hùng Thắng", "Tiên Lãng"], ["THCS Khởi Nghĩa", "Tiên Lãng"], ["THCS Kiến Thiết", "Tiên Lãng"], ["THCS Quang Phục", "Tiên Lãng"], ["THCS Quyết Tiến", "Tiên Lãng"], ["THCS Thị trấn Tiên Lãng", "Tiên Lãng"], ["THCS Tiên Cường", "Tiên Lãng"], ["THCS Tiên Lãng", "Tiên Lãng"], ["THCS Tiên Minh", "Tiên Lãng"], ["THCS Tiên Thắng - Toàn Thắng", "Tiên Lãng"], ["THCS Tiên Thanh", "Tiên Lãng"], ["THCS Tự Cường", "Tiên Lãng"], ["THCS Vinh Quang", "Tiên Lãng"], ["TH-THCS Hưng Nhân", "Vĩnh Bảo"], ["THCS An Hòa", "Vĩnh Bảo"], ["THCS Cổ Am-Vĩnh Tiến", "Vĩnh Bảo"], ["THCS Cộng Hiền", "Vĩnh Bảo"], ["THCS Đồng Minh", "Vĩnh Bảo"], ["THCS Dũng Tiến", "Vĩnh Bảo"], ["THCS Giang Biên", "Vĩnh Bảo"], ["THCS Hiệp Hòa-Hùng Tiến", "Vĩnh Bảo"], ["THCS Hòa Bình-Trấn Dương", "Vĩnh Bảo"], ["THCS Lý Học - Liên Am - Cao Minh", "Vĩnh Bảo"], ["THCS Nguyễn Bỉnh Khiêm", "Vĩnh Bảo"], ["THCS Nhân Hòa-Tam Đa", "Vĩnh Bảo"], ["THCS Tam Cường", "Vĩnh Bảo"], ["THCS Tân Hưng-Thị Trấn", "Vĩnh Bảo"], ["THCS Thắng Thủy-Vĩnh Long", "Vĩnh Bảo"], ["THCS Tiền Phong-Vĩnh Phong", "Vĩnh Bảo"], ["THCS Việt Tiến-Trung Lập", "Vĩnh Bảo"], ["THCS Vĩnh An-Tân Liên", "Vĩnh Bảo"], ["THCS Vinh Quang-Thanh Lương", "Vĩnh Bảo"], ["TH-THCS Thái Hòa", "Bình Giang"], ["TH-THCS Thái Minh", "Bình Giang"], ["THCS Bình Xuyên", "Bình Giang"], ["THCS Cổ Bì", "Bình Giang"], ["THCS Hồng Khê", "Bình Giang"], ["THCS Hùng Thắng", "Bình Giang"], ["THCS Kẻ Sặt", "Bình Giang"], ["THCS Long Xuyên", "Bình Giang"], ["THCS Nhân Quyền", "Bình Giang"], ["THCS Tân Hồng", "Bình Giang"], ["THCS Tân Việt", "Bình Giang"], ["THCS Thái Dương", "Bình Giang"], ["THCS Thái Minh", "Bình Giang"], ["THCS Thúc Kháng", "Bình Giang"], ["THCS Vĩnh Hồng", "Bình Giang"], ["THCS Vĩnh Hưng", "Bình Giang"], ["THCS Vũ Hữu", "Bình Giang"], ["TH-THCS-THPT Hưng Phát", "Cẩm Giàng"], ["THCS Cẩm Điền", "Cẩm Giàng"], ["THCS Cẩm Đoài", "Cẩm Giàng"], ["THCS Cẩm Đông", "Cẩm Giàng"], ["THCS Cẩm Giang", "Cẩm Giàng"], ["THCS Cẩm Hoàng", "Cẩm Giàng"], ["THCS Cẩm Hưng", "Cẩm Giàng"], ["THCS Cẩm Phúc", "Cẩm Giàng"], ["THCS Cẩm Văn", "Cẩm Giàng"], ["THCS Cẩm Vũ", "Cẩm Giàng"], ["THCS Cao An", "Cẩm Giàng"], ["THCS Định Sơn", "Cẩm Giàng"], ["THCS Đức Chính", "Cẩm Giàng"], ["THCS Lai Cách", "Cẩm Giàng"], ["THCS Lương Điền", "Cẩm Giàng"], ["THCS Ngọc Liên", "Cẩm Giàng"], ["THCS Nguyễn Huệ", "Cẩm Giàng"], ["THCS Tân Trường", "Cẩm Giàng"], ["THCS Thạch Lỗi", "Cẩm Giàng"], ["TH-THCS Hoa Thám", "Chí Linh"], ["TH-THCS Hoàng Tân", "Chí Linh"], ["TH-THCS Nhân Huệ", "Chí Linh"], ["TH-THCS Thái Học", "Chí Linh"], ["TH-THCS-THPT Trí Đức", "Chí Linh"], ["THCS An Lạc", "Chí Linh"], ["THCS Chí Minh", "Chí Linh"], ["THCS Chu Văn An", "Chí Linh"], ["THCS Cổ Thành", "Chí Linh"], ["THCS Cộng Hòa", "Chí Linh"], ["THCS Đồng Lạc", "Chí Linh"], ["THCS Hoàng Tiến", "Chí Linh"], ["THCS Hưng Đạo", "Chí Linh"], ["THCS Lê Lợi", "Chí Linh"], ["THCS Nguyễn Trãi", "Chí Linh"], ["THCS Phả Lại", "Chí Linh"], ["THCS Sao Đỏ", "Chí Linh"], ["THCS Tân Dân", "Chí Linh"], ["THCS Văn An", "Chí Linh"], ["THCS Văn Đức", "Chí Linh"], ["THCS Đoàn Thượng", "Gia Lộc"], ["THCS Đồng Quang", "Gia Lộc"], ["THCS Đức Xương", "Gia Lộc"], ["THCS Gia Hòa", "Gia Lộc"], ["THCS Gia Khánh", "Gia Lộc"], ["THCS Gia Lương", "Gia Lộc"], ["THCS Gia Tân", "Gia Lộc"], ["THCS Hoàng Diệu", "Gia Lộc"], ["THCS Hồng Hưng", "Gia Lộc"], ["THCS Lê Lợi", "Gia Lộc"], ["THCS Lê Thanh Nghị", "Gia Lộc"], ["THCS Nhật Tân", "Gia Lộc"], ["THCS Phạm Trấn", "Gia Lộc"], ["THCS Quang Minh", "Gia Lộc"], ["THCS Tân Tiến", "Gia Lộc"], ["THCS Thị trấn Gia Lộc", "Gia Lộc"], ["THCS Thống Kênh", "Gia Lộc"], ["THCS Thống Nhất", "Gia Lộc"], ["THCS Toàn Thắng", "Gia Lộc"], ["THCS Yết Kiêu", "Gia Lộc"], ["THCS Bình Dân", "Kim Thành"], ["THCS Cổ Dũng", "Kim Thành"], ["THCS Cộng Hòa", "Kim Thành"], ["THCS Đại Đức", "Kim Thành"], ["THCS Đồng Cẩm", "Kim Thành"], ["THCS Kim Anh", "Kim Thành"], ["THCS Kim Đính", "Kim Thành"], ["THCS Kim Liên", "Kim Thành"], ["THCS Kim Tân", "Kim Thành"], ["THCS Kim Xuyên", "Kim Thành"], ["THCS Lai Vu", "Kim Thành"], ["THCS Liên Hòa", "Kim Thành"], ["THCS Ngũ Phúc", "Kim Thành"], ["THCS Phú Thái", "Kim Thành"], ["THCS Phúc Thành", "Kim Thành"], ["THCS Tam Kỳ", "Kim Thành"], ["THCS Thượng Vũ", "Kim Thành"], ["THCS Tuấn Việt", "Kim Thành"], ["THCS An Lưu", "Kinh Môn"], ["THCS An Phụ", "Kinh Môn"], ["THCS An Sinh", "Kinh Môn"], ["THCS Bạch Đằng", "Kinh Môn"], ["THCS Duy Tân", "Kinh Môn"], ["THCS Hiến Thành", "Kinh Môn"], ["THCS Hiệp An", "Kinh Môn"], ["THCS Hiệp Hòa", "Kinh Môn"], ["THCS Hiệp Sơn", "Kinh Môn"], ["THCS Hoành Sơn", "Kinh Môn"], ["THCS Lạc Long", "Kinh Môn"], ["THCS Lê Ninh", "Kinh Môn"], ["THCS Long Xuyên", "Kinh Môn"], ["THCS Minh Hòa", "Kinh Môn"], ["THCS Minh Tân", "Kinh Môn"], ["THCS Phạm Sư Mạnh", "Kinh Môn"], ["THCS Phạm Thái", "Kinh Môn"], ["THCS Phú Thứ", "Kinh Môn"], ["THCS Quang Thành", "Kinh Môn"], ["THCS Tân Dân", "Kinh Môn"], ["THCS Thái Thịnh", "Kinh Môn"], ["THCS Thăng Long", "Kinh Môn"], ["THCS Thất Hùng", "Kinh Môn"], ["THCS Thượng Quận", "Kinh Môn"], ["TH-THCS Hồng Phong", "Nam Sách"], ["TH-THCS Nam Chính", "Nam Sách"], ["TH-THCS Nguyễn Đức Sáu", "Nam Sách"], ["TH-THCS Phú Điền", "Nam Sách"], ["TH-THCS Thanh Quang", "Nam Sách"], ["THCS An Bình", "Nam Sách"], ["THCS An Lâm", "Nam Sách"], ["THCS An Sơn", "Nam Sách"], ["THCS Cộng Hòa", "Nam Sách"], ["THCS Đồng Lạc", "Nam Sách"], ["THCS Hiệp Cát", "Nam Sách"], ["THCS Hợp Tiến", "Nam Sách"], ["THCS Mạc Thị Bưởi", "Nam Sách"], ["THCS Nam Hồng", "Nam Sách"], ["THCS Nam Hưng", "Nam Sách"], ["THCS Nam Sách", "Nam Sách"], ["THCS Nam Trung", "Nam Sách"], ["THCS Nguyễn Trãi", "Nam Sách"], ["THCS Quốc Tuấn", "Nam Sách"], ["THCS Thái Tân", "Nam Sách"], ["THCS An Đức", "Ninh Giang"], ["THCS Đồng Tâm", "Ninh Giang"], ["THCS Đông Xuyên", "Ninh Giang"], ["THCS Hiệp Lực", "Ninh Giang"], ["THCS Hồng Dụ", "Ninh Giang"], ["THCS Hồng Đức", "Ninh Giang"], ["THCS Hồng Phong", "Ninh Giang"], ["THCS Hồng Phúc", "Ninh Giang"], ["THCS Hưng Long", "Ninh Giang"], ["THCS Hưng Thái", "Ninh Giang"], ["THCS Kiến Quốc", "Ninh Giang"], ["THCS Nghĩa An", "Ninh Giang"], ["THCS Ninh Giang", "Ninh Giang"], ["THCS Ninh Hải", "Ninh Giang"], ["THCS Ninh Thành", "Ninh Giang"], ["THCS Tân Hương", "Ninh Giang"], ["THCS Tân Phong", "Ninh Giang"], ["THCS Tân Quang", "Ninh Giang"], ["THCS Tân Quang II", "Ninh Giang"], ["THCS Thành Nhân", "Ninh Giang"], ["THCS Ứng Hoè", "Ninh Giang"], ["THCS Văn Giang", "Ninh Giang"], ["THCS Văn Hội", "Ninh Giang"], ["THCS Vạn Phúc", "Ninh Giang"], ["THCS Vĩnh Hòa", "Ninh Giang"], ["THCS An Phượng", "Thanh Hà"], ["THCS Cẩm Chế", "Thanh Hà"], ["THCS Chu Văn An", "Thanh Hà"], ["THCS Hồng Lạc", "Thanh Hà"], ["THCS Liên Mạc", "Thanh Hà"], ["THCS Tân An", "Thanh Hà"], ["THCS Tân Việt", "Thanh Hà"], ["THCS Thanh An", "Thanh Hà"], ["THCS Thanh Cường", "Thanh Hà"], ["THCS Thanh Hà", "Thanh Hà"], ["THCS Thanh Hải", "Thanh Hà"], ["THCS Thanh Hồng", "Thanh Hà"], ["THCS Thanh Khê", "Thanh Hà"], ["THCS Thanh Lang", "Thanh Hà"], ["THCS Thanh Quang", "Thanh Hà"], ["THCS Thanh Sơn", "Thanh Hà"], ["THCS Thanh Thuỷ", "Thanh Hà"], ["THCS Thanh Xá", "Thanh Hà"], ["THCS Thanh Xuân", "Thanh Hà"], ["THCS Việt Hồng", "Thanh Hà"], ["THCS Vĩnh Lập", "Thanh Hà"], ["THCS Cao Thắng", "Thanh Miện"], ["THCS Chi Lăng Bắc", "Thanh Miện"], ["THCS Chi Lăng Nam", "Thanh Miện"], ["THCS Đoàn Kết", "Thanh Miện"], ["THCS Đoàn Tùng", "Thanh Miện"], ["THCS Hồng Phong", "Thanh Miện"], ["THCS Hồng Quang", "Thanh Miện"], ["THCS Lam Sơn", "Thanh Miện"], ["THCS Lê Hồng", "Thanh Miện"], ["THCS Ngô Quyền", "Thanh Miện"], ["THCS Ngũ Hùng", "Thanh Miện"], ["THCS Nguyễn Lương Bằng", "Thanh Miện"], ["THCS Phạm Kha", "Thanh Miện"], ["THCS Tân Trào", "Thanh Miện"], ["THCS Thanh Giang", "Thanh Miện"], ["THCS Thanh Miện", "Thanh Miện"], ["THCS Thanh Tùng", "Thanh Miện"], ["THCS Tứ Cường", "Thanh Miện"], ["TH-THCS-THPT Nam Hải Dương", "TP Hải Dương"], ["TH-THCS-THPT Quốc tế Nhật Bản Hải Dương", "TP Hải Dương"], ["THCS Ái Quốc", "TP Hải Dương"], ["THCS An Thượng", "TP Hải Dương"], ["THCS Bình Hàn", "TP Hải Dương"], ["THCS Bình Minh", "TP Hải Dương"], ["THCS Cẩm Thượng", "TP Hải Dương"], ["THCS Chu Văn An", "TP Hải Dương"], ["THCS Gia Xuyên", "TP Hải Dương"], ["THCS Hải Tân", "TP Hải Dương"], ["THCS Lê Hồng Phong", "TP Hải Dương"], ["THCS Lê Quý Đôn", "TP Hải Dương"], ["THCS Liên Hồng", "TP Hải Dương"], ["THCS Nam Đồng", "TP Hải Dương"], ["THCS Newton", "TP Hải Dương"], ["THCS Ngô Gia Tự", "TP Hải Dương"], ["THCS Ngọc Châu", "TP Hải Dương"], ["THCS Ngọc Sơn", "TP Hải Dương"], ["THCS Quyết Thắng", "TP Hải Dương"], ["THCS Tân Bình", "TP Hải Dương"], ["THCS Tân Hưng", "TP Hải Dương"], ["THCS Thạch Khôi", "TP Hải Dương"], ["THCS Tiền Tiến", "TP Hải Dương"], ["THCS Trần Hưng Đạo", "TP Hải Dương"], ["THCS Trần Phú", "TP Hải Dương"], ["THCS Tứ Minh", "TP Hải Dương"], ["THCS Việt Hòa", "TP Hải Dương"], ["THCS Võ Thị Sáu", "TP Hải Dương"], ["THCS-THPT Marie Curie", "TP Hải Dương"], ["THCS-THPT Marie Curie II", "TP Hải Dương"], ["THCS An Thanh", "Tứ Kỳ"], ["THCS Bình Lãng", "Tứ Kỳ"], ["THCS Chí Minh", "Tứ Kỳ"], ["THCS Cộng Lạc", "Tứ Kỳ"], ["THCS Đại Hợp", "Tứ Kỳ"], ["THCS Đại Sơn", "Tứ Kỳ"], ["THCS Dân Chủ", "Tứ Kỳ"], ["THCS Hà Kỳ", "Tứ Kỳ"], ["THCS Hà Thanh", "Tứ Kỳ"], ["THCS Hưng Đạo", "Tứ Kỳ"], ["THCS Minh Đức", "Tứ Kỳ"], ["THCS Ngọc Kỳ", "Tứ Kỳ"], ["THCS Nguyên Giáp", "Tứ Kỳ"], ["THCS Phan Bội Châu", "Tứ Kỳ"], ["THCS Phượng Kỳ", "Tứ Kỳ"], ["THCS Quang Khải", "Tứ Kỳ"], ["THCS Quảng Nghiệp", "Tứ Kỳ"], ["THCS Quang Phục", "Tứ Kỳ"], ["THCS Quang Trung", "Tứ Kỳ"], ["THCS Tái Sơn", "Tứ Kỳ"], ["THCS Tân Kỳ", "Tứ Kỳ"], ["THCS Tiên Động", "Tứ Kỳ"], ["THCS Tứ Kỳ", "Tứ Kỳ"], ["THCS Văn Tố", "Tứ Kỳ"]];
-// Chưa nối Apps Script thì ẩn hẳn phần đăng ký, tránh để người xem điền rồi gửi không được
+// Chưa nối Apps Script: vẫn mở được bảng đăng ký, nhưng không giới hạn lượt tra và khi gửi sẽ chỉ sang hotline
 const REG_ON = /^https:\/\//.test(ENDPOINT);
-if (!REG_ON) $('open-reg').hidden = true;
+
 // Lưu trên máy; trình duyệt chặn lưu (chế độ riêng tư, trang nhúng) thì nhớ tạm trong phiên mở trang
 const mem = {};
 const store = {
@@ -922,7 +1001,7 @@ function closeResults(){
   if (history.state && history.state.td10res) history.back();
   else if ($('resd').open) $('resd').close();
 }
-window.addEventListener('popstate', () => { if ($('resd').open) $('resd').close(); });
+window.addEventListener('popstate', () => { if ($('sd').open) $('sd').close(); else if ($('resd').open) $('resd').close(); });
 $('resd').addEventListener('cancel', e => { e.preventDefault(); closeResults(); });
 $('resd-back').onclick = closeResults;
 $('form').addEventListener('submit', e => { e.preventDefault(); doLookup(); });
@@ -945,10 +1024,9 @@ $('reg-later').onclick = () => { pendingResults = false; closeReg(); };
 $('reg-close').onclick = () => { closeReg(); if (pendingResults) { pendingResults = false; doLookup(); } };
 $('reg').addEventListener('close', () => updateLeft());
 $('reg').addEventListener('click', e => { if (e.target === $('reg')) { pendingResults = false; closeReg(); } });
-if (!REG_ON) { $('cta-reg').hidden = true; $('cta-call').hidden = false; }
 updateLeft();
 // Chạm tên trường trong ô 3 trường cao nhất: cuộn tới dòng đó trong bảng, không đổi địa chỉ trang
-$('best-body').addEventListener('click', e => { const a = e.target.closest('a[href^="#sc-"]'); if (!a) return; e.preventDefault(); const el = document.getElementById(a.getAttribute('href').slice(1)); if (el) el.scrollIntoView({behavior:'smooth', block:'start'}); });
+$('best-body').addEventListener('click', e => { const a = e.target.closest('a[href^="#sc-"]'); if (!a) return; e.preventDefault(); const name = a.dataset.name; if (name) openDetail(name); });
 
 // Ô trường THCS: vừa gõ vừa chọn
 let rOpts = [], rActive = -1;
@@ -1018,11 +1096,85 @@ $('reg-form').addEventListener('submit', async e => {
     $('reg-phone-echo').textContent = f.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
     $('reg-body').hidden = true; $('reg-done').hidden = false; $('reg-close').focus();
   } catch(err) {
-    const map = {phone:'Số điện thoại chưa đúng, em kiểm tra lại nhé.', name:'Em nhập họ và tên nhé.', school:'Em nhập trường THCS nhé.', busy:'Đang có nhiều người gửi cùng lúc, em thử lại sau ít phút.'};
+    const map = {'no-endpoint':'Hệ thống nhận đăng ký đang được hoàn thiện. Em gọi hotline 0971.021.515 để đăng ký thi thử ngay nhé.', phone:'Số điện thoại chưa đúng, em kiểm tra lại nhé.', name:'Em nhập họ và tên nhé.', school:'Em nhập trường THCS nhé.', busy:'Đang có nhiều người gửi cùng lúc, em thử lại sau ít phút.'};
     $('reg-err').textContent = map[err.message] || 'Chưa gửi được đăng ký. Em kiểm tra mạng rồi thử lại, hoặc gọi hotline 0971.021.515.';
     $('reg-err').hidden = false;
   } finally { btn.disabled = false; btn.textContent = 'Gửi đăng ký'; }
 });
+
+
+// Biểu đồ cột: mỗi năm 2 cột, điểm chuẩn NV1 (xanh) và điểm của em (cam), cùng một trục thang 30.
+// Năm 2024 thi thang 50 nên cả hai cột năm đó được quy về thang 30 (nhân 0,6); số ghi trên cột là điểm gốc.
+const C_CUT = '#1a6e46', C_MINE = '#e9932f';
+function chartSvg(s, v, two){
+  const W = 320, H = 210, L = 30, Rr = 312, T = 26, B = 156;
+  const yv = x => B - (x / 30) * (B - T);
+  const gw = (Rr - L) / 3, bw = 36, gap = 4;
+  const short = n => String(+n.toFixed(2));
+  const bar = (x, val, color, label, title) => {
+    const y = yv(val), h = B - y, r = Math.min(4, h);
+    const d = `M${x},${B} V${y + r} Q${x},${y} ${x + r},${y} H${x + bw - r} Q${x + bw},${y} ${x + bw},${y + r} V${B} Z`;
+    return `<path d="${d}" fill="${color}"><title>${title}</title></path>` +
+      `<text x="${x + bw / 2}" y="${h > 22 ? y + 15 : y - 5}" text-anchor="middle" class="ch-val" fill="${h > 22 ? (color === C_CUT ? '#fff' : '#1d1203') : 'var(--ink)'}">${label}</text>`;
+  };
+  let g = '';
+  [0, 10, 20, 30].forEach(t => {
+    g += `<line x1="${L}" x2="${Rr}" y1="${yv(t)}" y2="${yv(t)}" class="${t ? 'ch-grid' : 'ch-base'}"/>` +
+         `<text x="${L - 6}" y="${yv(t) + 4}" text-anchor="end" class="ch-ax">${t}</text>`;
+  });
+  const rows = [];
+  YEARS.forEach((y, k) => {
+    const cx = L + gw * k + gw / 2;
+    const r = s.res[y];
+    g += `<text x="${cx}" y="${B + 18}" text-anchor="middle" class="ch-yr">${y}${y === 2024 ? '*' : ''}</text>`;
+    if (!r) {
+      g += `<text x="${cx}" y="${B - 30}" text-anchor="middle" class="ch-na">chưa có</text>`;
+      rows.push(`<tr><th>${y}</th><td>chưa có</td><td>—</td><td>—</td></tr>`);
+      return;
+    }
+    const k30 = y === 2024 ? 0.6 : 1;
+    const mine = scoreFor(y, v);
+    g += bar(cx - bw - gap / 2, r.cut * k30, C_CUT, short(r.cut), `Điểm chuẩn NV1 ${y}: ${fmt(r.cut)}`);
+    g += bar(cx + gap / 2, Math.max(0, mine) * k30, C_MINE, short(mine), `Điểm của em ${y}: ${fmt(mine)}`);
+    const pass = r.diff >= 0;
+    g += `<text x="${cx}" y="${B + 36}" text-anchor="middle" class="ch-diff ${pass ? 'pass' : 'fail'}">${r.diff === 0 ? 'vừa đủ' : (pass ? '+' : '−') + fmt(Math.abs(r.diff))}</text>`;
+    rows.push(`<tr><th>${y}</th><td>${fmt(r.cut)}</td><td>${r.nv2 ? fmt(r.nv2) : '—'}</td><td>${fmt(mine)}</td></tr>`);
+  });
+  const legend = `<div class="ch-legend" aria-hidden="true"><span><i style="background:${C_CUT}"></i>Điểm chuẩn NV1</span><span><i style="background:${C_MINE}"></i>Điểm của em${two ? ' (quy đổi)' : ''}</span></div>`;
+  const svg = `<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="ch-t"><title id="ch-t">Điểm chuẩn NV1 và điểm của em, 2024 đến 2026</title>${g}</svg>`;
+  const table = `<table class="sr-table"><caption>Điểm chuẩn ${fullName(s)}</caption><tr><th>Năm</th><th>NV1</th><th>NV2</th><th>Điểm của em</th></tr>${rows.join('')}</table>`;
+  return legend + svg + `<p class="ch-foot">* Năm 2024 thi thang 50, hai cột được thu về thang 30 để so cùng trục; số trong cột là điểm gốc. Dòng dưới: em dư (+) hoặc thiếu (−) so với điểm chuẩn.</p>` + table;
+}
+
+// ---------- Chi tiết điểm chuẩn 3 năm của một trường ----------
+function openDetail(name){
+  const s = lastPool.find(x => x.name === name); if (!s) return;
+  const {v} = readScores();
+  const two = state.plan === '2';
+  $('sd-h').textContent = fullName(s);
+  $('sd-sub').textContent = REGION_NAME[s.region] + ' · điểm chuẩn nguyện vọng 1';
+  $('sd-verdict').innerHTML = `<span class="verdict ${s.st}"><i aria-hidden="true"></i>${STATUS[s.st].t}</span><span>${
+    s.m26 === null ? 'Trường chưa có điểm chuẩn 2026.' :
+    s.m26 >= 0 ? `So với điểm chuẩn 2026, em dư <b>${fmt(s.m26)}</b> điểm.` : `So với điểm chuẩn 2026, em còn thiếu <b>${fmt(-s.m26)}</b> điểm.`}</span>`;
+  $('sd-years').innerHTML = chartSvg(s, v, two);
+  $('sd-note').hidden = !two;
+  $('sd-note').textContent = two
+    ? 'Phương án 2 môn là dự kiến: điểm của em được quy đổi bằng cách tạm coi Ngoại ngữ bằng trung bình Toán và Văn.'
+    : 'Mỗi năm điểm của em được tính theo đúng công thức năm đó. Năm 2024 thi thang 50, Toán và Văn nhân hệ số 2.';
+  const d = $('sd');
+  if (!d.open) { d.showModal ? d.showModal() : d.setAttribute('open',''); try { history.pushState({td10sd: 1}, ''); } catch(e) {} }
+  d.scrollTop = 0; $('sd-x').focus();
+}
+function closeDetail(){
+  if (history.state && history.state.td10sd) history.back();
+  else if ($('sd').open) $('sd').close();
+}
+$('sd-x').onclick = closeDetail;
+$('sd').addEventListener('cancel', e => { e.preventDefault(); closeDetail(); });
+$('sd').addEventListener('click', e => { if (e.target === $('sd')) closeDetail(); });
+$('sd-reg').onclick = () => { pendingResults = false; openReg(); };
+$('list').addEventListener('click', e => { const a = e.target.closest('.entry[data-name]'); if (a) openDetail(a.dataset.name); });
+$('list').addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return; const a = e.target.closest('.entry[data-name]'); if (a) { e.preventDefault(); openDetail(a.dataset.name); } });
 render();
 </script>
 </body>
