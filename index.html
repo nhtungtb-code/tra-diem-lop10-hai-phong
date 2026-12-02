@@ -1391,8 +1391,8 @@ const mem = {};
 const store = {
   get(k){ try { const v = localStorage.getItem(k); return v === null && k in mem ? mem[k] : v; } catch(e){ return k in mem ? mem[k] : null; } },
   set(k,v){ mem[k] = v; try { localStorage.setItem(k,v); } catch(e){} },
-  sget(k){ try { return sessionStorage.getItem(k); } catch(e){ return null; } },
-  sset(k,v){ try { sessionStorage.setItem(k,v); } catch(e){} }
+  sget(k){ try { const v = sessionStorage.getItem(k); return v === null && ('s:' + k) in mem ? mem['s:' + k] : v; } catch(e){ return ('s:' + k) in mem ? mem['s:' + k] : null; } },
+  sset(k,v){ mem['s:' + k] = v; try { sessionStorage.setItem(k,v); } catch(e){} }
 };
 // Tra điểm chuẩn: mỗi bộ điểm mới là một lượt. Khi đã nối Zalo, tối đa 3 lượt; lượt thứ 4 phải đăng ký thi thử.
 const FREE = 3;
@@ -1400,10 +1400,7 @@ let lookups = Number(store.get('td10-lookups') || 0), lastKey = store.get('td10-
 const registered = () => store.get('td10-registered') === '1';
 function updateLeft(){
   const el = $('go-left');
-  if (!REG_ON || registered()) { el.hidden = true; return; }
-  const left = Math.max(FREE - lookups, 0);
-  el.innerHTML = left > 0 ? `Em còn <b>${left}</b> lượt tra.` : 'Em đã dùng hết 3 lượt tra. Đăng ký thi thử để tra tiếp.';
-  el.hidden = false;
+  el.hidden = true;   // không còn giới hạn lượt tra, chỉ mời đăng ký thi thử bằng một pop up đóng được
 }
 function scoreKey(){
   const {v} = readScores();
@@ -1414,12 +1411,16 @@ function doLookup(){
   if (bad) { $(bad).focus(); return; }
   const key = scoreKey();
   if (key !== lastKey) {
-    if (REG_ON && !registered() && lookups >= FREE) { pendingResults = true; openReg('gate'); return; }
     lookups++; lastKey = key;
     store.set('td10-lookups', String(lookups)); store.set('td10-lastkey', key);
   }
   updateLeft();
   openResults();
+  // Từ lần tra thứ 4 trở đi, kết quả vẫn hiện bình thường, chỉ có thêm một pop up mời đăng ký thi thử (đóng được, mỗi lần mở trang hiện một lần)
+  if (REG_ON && !registered() && lookups > FREE && !store.sget('td10-reg-soft')) {
+    store.sset('td10-reg-soft', '1');
+    setTimeout(() => { if ($('resd').open && !$('reg').open) openReg('soft'); }, 800);
+  }
 }
 function openResults(){
   render();
@@ -1448,8 +1449,8 @@ function openReg(mode){
   $('reg-what').textContent = mode === 'lop-on' ? 'báo lịch học và học phí lớp ôn' : 'báo lịch thi thử';
   $('reg-lead').innerHTML = mode === 'lop-on'
     ? 'Lớp ôn thi cấp tốc vào lớp 10 của Ngôi Sao Hà Nội – Hải Phòng, bám hai môn Toán, Ngữ văn. Phiếu gửi kèm điểm và nguyện vọng của con để thầy cô xếp lớp, gợi ý môn nên ôn trước. Nhà trường sẽ nhắn Zalo báo lịch học và học phí.'
-    : mode === 'gate'
-    ? 'Em đã dùng hết <b>3 lượt tra</b>. Đăng ký thi thử vào 10 để tra tiếp và đánh giá năng lực thật của mình. Nhà trường sẽ nhắn Zalo báo lịch thi và hướng dẫn.'
+    : mode === 'soft'
+    ? 'Em đã tra mấy lần rồi. Muốn biết sức mình lúc này, em đăng ký thi thử vào 10 để làm bài như trong phòng thi thật. Nhà trường sẽ nhắn Zalo báo lịch thi. Em có thể đóng bảng này và xem tiếp kết quả.'
     : 'Muốn biết sức mình trước kỳ thi thật, em đăng ký thi thử vào 10 tại Ngôi Sao Hà Nội – Hải Phòng. Nhà trường sẽ nhắn Zalo báo lịch thi và hướng dẫn.';
   $('reg-close').textContent = pendingResults ? 'Xem kết quả' : 'Tiếp tục';
   if (typeof $('reg').showModal === 'function') $('reg').showModal(); else $('reg').setAttribute('open','');
